@@ -86,3 +86,12 @@ This is an evolving knowledge base. Content is added as workflows are explored, 
 ## License
 
 Licensing may differ by directory or file. See the relevant license and attribution notices before reusing content. Third-party materials retain their original licenses.
+
+
+## GPU 算力知识库
+
+- [网站](https://subiwusuwe.github.io/ai-creative-lab/)
+- [知识导航](wiki/index.md)
+- [维护说明](site/README.md)
+
+知识库由算家云品牌维护方维护，存在商业关联；原有内容保留。
