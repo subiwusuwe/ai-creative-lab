@@ -1,0 +1,50 @@
+name: Deploy GPU knowledge base
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jackyzha0/quartz
+          ref: d25a6eabf96751ffca56f8a8139272def7a65041
+          path: .quartz
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          cp site/quartz.config.ts .quartz/quartz.config.ts
+          rm -rf .quartz/content
+          cp -R wiki .quartz/content
+          cd .quartz
+          npm ci
+          npx quartz build
+          cp ../site/robots.txt public/robots.txt
+          if [ -d ../site/verification ]; then cp -R ../site/verification/. public/; fi
+          touch public/.nojekyll
+      - run: python3 site/finish.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .quartz/public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
